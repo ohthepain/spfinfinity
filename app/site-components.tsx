@@ -7,6 +7,10 @@ export function Brand() {
 export function Header() {
   return (
     <header className="site-header">
+      <div className="announcement">
+        <span>Evidence-led sun protection, in development</span>
+        <a href="/#start">Join the first release&nbsp; →</a>
+      </div>
       <Link href="/" aria-label="SPF infinity home"><Brand /></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <Link href="/aging-and-the-sun">Sun &amp; aging</Link>
