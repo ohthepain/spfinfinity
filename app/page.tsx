@@ -23,9 +23,7 @@ export default function Home() {
             <br />
             <em>The easiest to wear.</em>
           </h1>
-          <p className="hero-lede">
-            The sunscreen designed around a simple truth: protection only works when you wear it.
-          </p>
+          <p className="hero-lede">Protection only works when you wear it.</p>
           <div className="hero-actions">
             <a className="button button-dark" href="#start">
               Start now <span>↗</span>
@@ -50,7 +48,9 @@ export default function Home() {
       <section className="truth-strip" aria-label="Our position">
         <p>There is no anti-aging.</p>
         <p>There is protecting your skin.</p>
-        <span>SPF∞</span>
+        <span>
+          SPF<span className="infinity">∞</span>
+        </span>
       </section>
 
       <section className="manifesto section-pad">

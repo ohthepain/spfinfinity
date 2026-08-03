@@ -1,7 +1,12 @@
 import Link from "next/link";
 
-export function Brand() {
-  return <span className="brand" aria-label="SPF infinity">SPF<span>∞</span></span>;
+export function Brand({ infinity = "symbol" }: { infinity?: "symbol" | "word" }) {
+  return (
+    <span className="brand" aria-label="SPF infinity">
+      SPF
+      {infinity === "word" ? <span className="brand-infinity">infinity</span> : <span>∞</span>}
+    </span>
+  );
 }
 
 export function Header() {
@@ -36,7 +41,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-brand"><Brand /><p>Maximum protection.<br />Zero hesitation.</p></div>
+      <div className="footer-brand"><Brand infinity="word" /><p>Maximum protection.<br />Zero hesitation.</p></div>
       <nav aria-label="Footer navigation">
         <Link href="/aging-and-the-sun">Aging and the sun</Link>
         <Link href="/one-bottle">One bottle</Link>
@@ -45,7 +50,7 @@ export function Footer() {
       </nav>
       <div className="footer-meta">
         <p>Independent sunscreen project<br />Stockholm, Sweden</p>
-        <p>© {new Date().getFullYear()} SPF∞</p>
+        <p>© {new Date().getFullYear()} SPF<span className="infinity-word">infinity</span></p>
       </div>
     </footer>
   );
@@ -68,21 +73,31 @@ export function InfoShell({
   kicker,
   title,
   intro,
+  hero,
+  heroClassName,
   children,
 }: {
   kicker: string;
   title: React.ReactNode;
   intro: string;
+  hero?: React.ReactNode;
+  heroClassName?: string;
   children: React.ReactNode;
 }) {
   return (
     <main>
       <Header />
-      <section className="info-hero section-pad">
-        <p className="section-number">{kicker}</p>
-        <h1>{title}</h1>
-        <p className="info-intro">{intro}</p>
-        <div className="info-sun" />
+      <section
+        className={["info-hero", heroClassName !== "info-hero-meadow" && "section-pad", heroClassName]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        <div className="info-hero-copy">
+          <p className="section-number">{kicker}</p>
+          <h1>{title}</h1>
+          <p className="info-intro">{intro}</p>
+        </div>
+        {hero ?? <div className="info-sun" />}
       </section>
       {children}
       <section className="page-cta">
